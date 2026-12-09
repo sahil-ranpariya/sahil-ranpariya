@@ -123,7 +123,7 @@ def typewriter(x, y, text, role, size, p, start, per_char, cls, fill, cover_fill
 # ---------------------------------------------------------------------------
 NAME = "Sahil Ranpariya"
 ROLE_LINE = "Backend Engineer | Node.js"
-LEDE = "Building scalable SaaS products from scratch."
+LEDE = "Most of my code runs while you sleep."
 TRACE_TITLE = "Layered service architecture"
 LAYERS = ["route", "controller", "service", "data access"]
 
@@ -310,7 +310,7 @@ def terminal(mode, p):
 
 
 # ---------------------------------------------------------------------------
-# Project cards, each with its own motif
+# Project cards
 # ---------------------------------------------------------------------------
 CARDS = {
     "stripe-billing": dict(
@@ -318,21 +318,12 @@ CARDS = {
         title="Stripe Billing Service",
         lines=["Subscriptions, one-time payments and", "idempotent webhook reconciliation."],
         stack="Express · PostgreSQL · BullMQ · Stripe",
-        motif="queue",
     ),
-    "jawabai": dict(
-        meta="2026 · Pending deployment",
-        title="JawabAI",
-        lines=["WhatsApp AI support platform with a", "queue-based retrieval pipeline."],
-        stack="Express 5 · PostgreSQL · BullMQ · ONNX",
-        motif="chat",
-    ),
-    "switchboard": dict(
-        meta="2026 - Present",
-        title="Switchboard",
-        lines=["Commerce operations platform with a", "hardened session and CSRF layer."],
-        stack="Node 22 · Express 5 · PostgreSQL · Zod",
-        motif="hash",
+    "treenv": dict(
+        meta="2026 · v0.1.0",
+        title="treenv",
+        lines=["One runtime per git worktree:", ".env files, ports, Docker Compose."],
+        stack="Go · git · Docker Compose",
     ),
 }
 
@@ -354,55 +345,15 @@ def motif_queue(p, x, y):
     return css, body
 
 
-def motif_chat(p, x, y):
-    """Customer message in, answer out."""
-    css = [
-        "@keyframes cin{0%,5%{opacity:0;transform:translateY(6px)}15%,85%{opacity:1;transform:none}95%,100%{opacity:0}}",
-        "@keyframes cdot{0%,25%{opacity:0}30%,50%{opacity:1}55%,100%{opacity:0}}",
-        "@keyframes cout{0%,50%{opacity:0;transform:translateY(6px)}60%,85%{opacity:1;transform:none}95%,100%{opacity:0}}",
-    ]
-    anim = "4s cubic-bezier(.16,1,.3,1) infinite both"
-    body = [
-        f'<g style="animation:cin {anim}"><rect x="{x}" y="{y}" width="72" height="22" fill="none" stroke="{p["ink"]}"/>'
-        f'<rect x="{x+8}" y="{y+7}" width="44" height="2" fill="{p["muted"]}"/><rect x="{x+8}" y="{y+13}" width="30" height="2" fill="{p["muted"]}"/></g>',
-        f'<g style="animation:cdot {anim}">' + "".join(
-            f'<rect x="{x+72+i*8}" y="{y+32}" width="4" height="4" fill="{p["faint"]}"/>' for i in range(3)
-        ) + "</g>",
-        f'<g style="animation:cout {anim}"><rect x="{x+36}" y="{y+30}" width="72" height="22" fill="{p["ink"]}"/>'
-        f'<rect x="{x+44}" y="{y+37}" width="50" height="2" fill="{p["surface"]}"/><rect x="{x+44}" y="{y+43}" width="36" height="2" fill="{p["surface"]}"/></g>',
-    ]
-    return css, body
-
-
-def motif_hash(p, x, y):
-    """Opaque token hash scrambling."""
-    variants = ["9f2c 41ab e7d0", "c83e 0b94 5f1a", "2d7f a60c 19e8", "e41b 7c03 b8d5"]
-    css = [f"@keyframes h{i}{{0%,{i*25}%{{opacity:0}}{i*25+1}%,{i*25+24}%{{opacity:1}}{i*25+25}%,100%{{opacity:0}}}}" for i in range(4)]
-    body = [f'<text x="{x}" y="{y+10}" class="m" font-size="11" fill="{p["muted"]}">sha-256</text>']
-    for i, v in enumerate(variants):
-        body.append(
-            f'<text x="{x}" y="{y+34}" class="m" font-size="15" fill="{p["ink"]}" '
-            f'style="animation:h{i} 1.6s steps(1) infinite;opacity:{1 if i == 0 else 0}">{v}</text>'
-        )
-    return css, body, "".join(variants) + "sha-256"
-
-
 def card(key, mode, p):
     c = CARDS[key]
     W, H = 420, 270
-    motif_css, motif_body, extra = [], [], ""
-    mx, my = W - 140, 24
-    if c["motif"] == "queue":
-        motif_css, motif_body = motif_queue(p, mx, my)
-    elif c["motif"] == "chat":
-        motif_css, motif_body = motif_chat(p, mx, my)
-    else:
-        motif_css, motif_body, extra = motif_hash(p, mx, my)
+    motif_css, motif_body = motif_queue(p, W - 140, 24)
 
     css = [
         font_face("D", DISPLAY, c["title"]),
         font_face("S", SANS, "".join(c["lines"])),
-        font_face("M", MONO, c["meta"] + c["stack"] + extra),
+        font_face("M", MONO, c["meta"] + c["stack"]),
         ".d{font-family:D,system-ui,sans-serif;font-weight:700}.s{font-family:S,system-ui,sans-serif}.m{font-family:M,ui-monospace,monospace}",
         *motif_css,
     ]

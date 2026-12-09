@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img src="assets/hero-light.svg" alt="Sahil Ranpariya, Backend Engineer | Node.js. A request travels route, controller, service, data access." width="100%">
+  <img src="assets/hero-light.svg" alt="Sahil Ranpariya, Backend Engineer | Node.js. Most of my code runs while you sleep. A request travels route, controller, service, data access." width="100%">
 </picture>
 
 <picture>
@@ -8,28 +8,47 @@
   <img src="assets/terminal-light.svg" alt="$ whoami: Sahil Ranpariya, backend engineer. Focus: REST APIs, third-party integrations, OAuth, webhooks, event-driven systems, AI-powered applications. Domains: calendar, e-commerce, messaging, payments. Location: Surat, Gujarat." width="100%">
 </picture>
 
+### What runs while you sleep
+
+- Redis-backed job queues (BullMQ) with retry and backoff
+- OAuth token lifecycle for Google Calendar and Zoom
+- Push-channel renewal for real-time Google Calendar sync
+- Rate-limit handling for Meta and Microsoft Graph, honouring Retry-After
+- Signature-verified Stripe webhook reconciliation
+- Multi-channel catalog sync: eBay, Meta Commerce, Google Merchant Center
+
 ### Currently
 
-Backend Engineer at **Sphere Tech** since Sep 2024, building **Kandinsky**, a multi-tenant art commerce platform, and **Abroad**, a coaching and group-travel platform.
+Backend Engineer at **Sphere Tech** since Sep 2024.
+
+- **Kandinsky**, multi-tenant art commerce: catalog sync to eBay, Meta Commerce (WhatsApp, Instagram Shop) and Google Merchant Center; Shopify sales channel.
+- **Abroad**, coaching and group travel: real-time calendar sync, Zoom integration, coach payout workflows.
 
 ### Things I've built
 
 <p>
-  <a href="https://github.com/sahil030804/Stripe-Integration">
+  <a href="https://github.com/sahil-ranpariya/Stripe-Integration">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/card-stripe-billing-dark.svg">
-      <img src="assets/card-stripe-billing-light.svg" alt="Stripe Billing Service: subscriptions, one-time payments and idempotent webhook reconciliation" width="32%">
+      <img src="assets/card-stripe-billing-light.svg" alt="Stripe Billing Service: subscriptions, one-time payments and idempotent webhook reconciliation" width="49%">
     </picture>
   </a>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/card-jawabai-dark.svg">
-    <img src="assets/card-jawabai-light.svg" alt="JawabAI: WhatsApp AI support platform with a queue-based retrieval pipeline" width="32%">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/card-switchboard-dark.svg">
-    <img src="assets/card-switchboard-light.svg" alt="Switchboard: commerce operations platform with a hardened session and CSRF layer" width="32%">
-  </picture>
+  <a href="https://github.com/sahil-ranpariya/treenv">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/card-treenv-dark.svg">
+      <img src="assets/card-treenv-light.svg" alt="treenv: one runtime per git worktree: .env files, ports, Docker Compose" width="49%">
+    </picture>
+  </a>
 </p>
+
+<details>
+<summary><b>More things I've built</b></summary>
+<br>
+
+- [Parchi](https://github.com/sahil-ranpariya/invoice-generator): offline GST billing for Indian shops
+- [Voxel QR](https://github.com/sahil-ranpariya/3D-qr-generator): 3D models that turn into scannable QR codes
+
+</details>
 
 ### Stack
 
