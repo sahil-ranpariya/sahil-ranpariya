@@ -30,19 +30,15 @@ Backend Engineer at **Sphere Tech** since Sep 2024.
   <a href="https://github.com/sahil-ranpariya/Stripe-Integration">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/card-stripe-billing-dark.svg">
-      <img src="assets/card-stripe-billing-light.svg" alt="Stripe Billing Service: subscriptions, one-time payments and idempotent webhook reconciliation" width="32%">
+      <img src="assets/card-stripe-billing-light.svg" alt="Stripe Billing Service: subscriptions, one-time payments and idempotent webhook reconciliation" width="49%">
     </picture>
   </a>
   <a href="https://github.com/sahil-ranpariya/treenv">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/card-treenv-dark.svg">
-      <img src="assets/card-treenv-light.svg" alt="treenv: one runtime per git worktree: .env files, ports, Docker Compose" width="32%">
+      <img src="assets/card-treenv-light.svg" alt="treenv: one runtime per git worktree: .env files, ports, Docker Compose" width="49%">
     </picture>
   </a>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/card-switchboard-dark.svg">
-    <img src="assets/card-switchboard-light.svg" alt="Switchboard: commerce operations platform with a hardened session and CSRF layer" width="32%">
-  </picture>
 </p>
 
 <details>

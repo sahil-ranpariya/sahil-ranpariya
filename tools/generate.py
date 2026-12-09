@@ -310,7 +310,7 @@ def terminal(mode, p):
 
 
 # ---------------------------------------------------------------------------
-# Project cards, each with its own motif
+# Project cards
 # ---------------------------------------------------------------------------
 CARDS = {
     "stripe-billing": dict(
@@ -318,21 +318,12 @@ CARDS = {
         title="Stripe Billing Service",
         lines=["Subscriptions, one-time payments and", "idempotent webhook reconciliation."],
         stack="Express · PostgreSQL · BullMQ · Stripe",
-        motif="queue",
     ),
     "treenv": dict(
         meta="2026 · v0.1.0",
         title="treenv",
         lines=["One runtime per git worktree:", ".env files, ports, Docker Compose."],
         stack="Go · git · Docker Compose",
-        motif="queue",
-    ),
-    "switchboard": dict(
-        meta="2026 - Present",
-        title="Switchboard",
-        lines=["Commerce operations platform with a", "hardened session and CSRF layer."],
-        stack="Node 22 · Express 5 · PostgreSQL · Zod",
-        motif="hash",
     ),
 }
 
@@ -354,33 +345,15 @@ def motif_queue(p, x, y):
     return css, body
 
 
-def motif_hash(p, x, y):
-    """Opaque token hash scrambling."""
-    variants = ["9f2c 41ab e7d0", "c83e 0b94 5f1a", "2d7f a60c 19e8", "e41b 7c03 b8d5"]
-    css = [f"@keyframes h{i}{{0%,{i*25}%{{opacity:0}}{i*25+1}%,{i*25+24}%{{opacity:1}}{i*25+25}%,100%{{opacity:0}}}}" for i in range(4)]
-    body = [f'<text x="{x}" y="{y+10}" class="m" font-size="11" fill="{p["muted"]}">sha-256</text>']
-    for i, v in enumerate(variants):
-        body.append(
-            f'<text x="{x}" y="{y+34}" class="m" font-size="15" fill="{p["ink"]}" '
-            f'style="animation:h{i} 1.6s steps(1) infinite;opacity:{1 if i == 0 else 0}">{v}</text>'
-        )
-    return css, body, "".join(variants) + "sha-256"
-
-
 def card(key, mode, p):
     c = CARDS[key]
     W, H = 420, 270
-    motif_css, motif_body, extra = [], [], ""
-    mx, my = W - 140, 24
-    if c["motif"] == "queue":
-        motif_css, motif_body = motif_queue(p, mx, my)
-    else:
-        motif_css, motif_body, extra = motif_hash(p, mx, my)
+    motif_css, motif_body = motif_queue(p, W - 140, 24)
 
     css = [
         font_face("D", DISPLAY, c["title"]),
         font_face("S", SANS, "".join(c["lines"])),
-        font_face("M", MONO, c["meta"] + c["stack"] + extra),
+        font_face("M", MONO, c["meta"] + c["stack"]),
         ".d{font-family:D,system-ui,sans-serif;font-weight:700}.s{font-family:S,system-ui,sans-serif}.m{font-family:M,ui-monospace,monospace}",
         *motif_css,
     ]
